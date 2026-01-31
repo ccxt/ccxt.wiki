@@ -85,7 +85,9 @@ Welcome to the ccxt wiki!
 
 ## Examples
 
-- [Usage Examples](https://docs.ccxt.com/#/Examples)
+- [Usage Examples](https://github.com/ccxt/ccxt/tree/master/examples)
+- [Citations In Papers And Theses](https://github.com/ccxt/ccxt/tree/master/examples#ccxt-citations-in-papers-and-theses)
+- [Articles And Tutorials](https://github.com/ccxt/ccxt/tree/master/examples#see-also)
 
 ## New Exchanges
 
