@@ -83,9 +83,11 @@ Welcome to the ccxt wiki!
 - [How To Submit An Issue](https://github.com/ccxt/ccxt/blob/master/CONTRIBUTING.md#how-to-submit-an-issue)
 - [CCXT CLI: Command-Line Interface](https://github.com/ccxt/ccxt/wiki/CLI)
 
-## Examples
+## Learning
 
-- [Usage Examples](https://docs.ccxt.com/#/Examples)
+- [Usage Examples](https://github.com/ccxt/ccxt/blob/master/examples/README.md)
+- [Articles, Videos, Tutorials](https://github.com/ccxt/ccxt/blob/master/examples/README.md#see-also)
+- [Citations in Papers And Theses](https://github.com/ccxt/ccxt/blob/master/examples/README.md#ccxt-citations-in-papers-and-theses)
 
 ## New Exchanges
 
