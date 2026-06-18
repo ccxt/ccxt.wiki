@@ -36,11 +36,11 @@ php -f path/to/example.php # substitute for actual filename here
 
 - [Binance Spot Trailing](./examples/php/binance-spot-trailing.md)
 
-- [Bitfinex2 Fetch Ohlcv Since Limit](./examples/php/bitfinex2-fetch-ohlcv-since-limit.md)
+- [Bitfinex Fetch Ohlcv Since Limit](./examples/php/bitfinex-fetch-ohlcv-since-limit.md)
 
-- [Bitfinex2 Fetch Ohlcv](./examples/php/bitfinex2-fetch-ohlcv.md)
+- [Bitfinex Fetch Ohlcv](./examples/php/bitfinex-fetch-ohlcv.md)
 
-- [Bitfinex2 Fetch Trades Since](./examples/php/bitfinex2-fetch-trades-since.md)
+- [Bitfinex Fetch Trades Since](./examples/php/bitfinex-fetch-trades-since.md)
 
 - [Bitmex Create Order](./examples/php/bitmex-create-order.md)
 
@@ -104,11 +104,11 @@ php -f path/to/example.php # substitute for actual filename here
 
 - [Gate Watch Balance](./examples/php/gate-watch-balance.md)
 
-- [htx Fetch Balance](./examples/php/htx-fetch-balance.md)
+- [Htx Fetch Balance](./examples/php/htx-fetch-balance.md)
 
-- [htx Futures](./examples/php/htx-futures.md)
+- [Htx Futures](./examples/php/htx-futures.md)
 
-- [htx Swaps](./examples/php/htx-swaps.md)
+- [Htx Swaps](./examples/php/htx-swaps.md)
 
 - [Hyperliquid Load Hip3 Dexes](./examples/php/hyperliquid-load-hip3-dexes.md)
 
