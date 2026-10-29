@@ -618,6 +618,7 @@ build the request payload for cancelling multiple orders
 | ids | <code>Array&lt;string&gt;</code> | Yes | order ids |
 | symbol | <code>string</code> | Yes | unified market symbol |
 | params | <code>object</code> | No |  |
+| params.fast | <code>boolean</code> | No | whether to send the cancel with the fast flag, rejected for trigger orders, (default is false) |
 
 ##### Supported exchanges
 * [hyperliquid](/exchanges/hyperliquid.md#cancelordersrequest)
@@ -720,19 +721,19 @@ helper method for cancelling uta orders
 <a name="closeAllPositions" id="closeallpositions"></a>
 
 ## closeAllPositions
-closes all open positions for a market type
+closes open positions for a market
 
 **Kind**: instance   
-**Returns**: <code>Array&lt;object&gt;</code> - A list of [position structures](https://docs.ccxt.com/?id=position-structure)
+**Returns**: <code>Array&lt;object&gt;</code> - [a list of position structures](https://docs.ccxt.com/?id=position-structure)
 
 
 | Param | Type | Required | Description |
 | --- | --- | --- | --- |
 | params | <code>object</code> | No | extra parameters specific to the exchange API endpoint |
-| params.productType | <code>string</code> | No | 'USDT-FUTURES', 'USDC-FUTURES', 'COIN-FUTURES', 'SUSDT-FUTURES', 'SUSDC-FUTURES' or 'SCOIN-FUTURES' |
-| params.uta | <code>boolean</code> | No | set to true for the unified trading account (uta), defaults to false |
+| params.recvWindow | <code>string</code> | No | request valid time window value |
 
 ##### Supported exchanges
+* [bingx](/exchanges/bingx.md#closeallpositions)
 * [bitget](/exchanges/bitget.md#closeallpositions)
 * [delta](/exchanges/delta.md#closeallpositions)
 * [mexc](/exchanges/mexc.md#closeallpositions)
@@ -762,6 +763,7 @@ closes open positions for a market
 * [blofin](/exchanges/blofin.md#closeposition)
 * [btse](/exchanges/btse.md#closeposition)
 * [coinbase](/exchanges/coinbase.md#closeposition)
+* [cryptocom](/exchanges/cryptocom.md#closeposition)
 * [deepcoin](/exchanges/deepcoin.md#closeposition)
 * [gate](/exchanges/gate.md#closeposition)
 * [hitbtc](/exchanges/hitbtc.md#closeposition)
@@ -771,46 +773,6 @@ closes open positions for a market
 * [okx](/exchanges/okx.md#closeposition)
 * [weex](/exchanges/weex.md#closeposition)
 * [zebpay](/exchanges/zebpay.md#closeposition)
-
----
-
-<a name="closePositions" id="closepositions"></a>
-
-## closePositions
-closes open positions for a market
-
-**Kind**: instance   
-**Returns**: <code>Array&lt;object&gt;</code> - [a list of position structures](https://docs.ccxt.com/?id=position-structure)
-
-
-| Param | Type | Required | Description |
-| --- | --- | --- | --- |
-| params | <code>object</code> | No | extra parameters specific to the exchange API endpoint |
-| params.recvWindow | <code>string</code> | No | request valid time window value |
-
-##### Supported exchanges
-* [bitget](/exchanges/bitget.md#closepositions)
-* [cryptocom](/exchanges/cryptocom.md#closepositions)
-
----
-
-<a name="createAccount" id="createaccount"></a>
-
-## createAccount
-creates a sub-account under the main account
-
-**Kind**: instance   
-**Returns**: <code>object</code> - a response object
-
-
-| Param | Type | Required | Description |
-| --- | --- | --- | --- |
-| name | <code>string</code> | Yes | the name of the sub-account |
-| params | <code>object</code> | No | extra parameters specific to the exchange API endpoint |
-| params.expiresAfter | <code>int</code> | No | time in ms after which the sub-account will expire |
-
-##### Supported exchanges
-* [hyperliquid](/exchanges/hyperliquid.md#createaccount)
 
 ---
 
@@ -986,26 +948,6 @@ create gift code
 
 ---
 
-<a name="createMarkeSellOrderWithCost" id="createmarkesellorderwithcost"></a>
-
-## createMarkeSellOrderWithCost
-create a market sell order by providing the symbol and cost
-
-**Kind**: instance   
-**Returns**: <code>object</code> - an [order structure](https://docs.ccxt.com/?id=order-structure)
-
-
-| Param | Type | Required | Description |
-| --- | --- | --- | --- |
-| symbol | <code>string</code> | Yes | unified symbol of the market to create an order in |
-| cost | <code>float</code> | Yes | how much you want to trade in units of the quote currency |
-| params | <code>object</code> | No | extra parameters specific to the exchange API endpoint |
-
-##### Supported exchanges
-* [bybit](/exchanges/bybit.md#createmarkesellorderwithcost)
-
----
-
 <a name="createMarketBuyOrderWithCost" id="createmarketbuyorderwithcost"></a>
 
 ## createMarketBuyOrderWithCost
@@ -1094,6 +1036,7 @@ create a market sell order by providing the symbol and cost
 * [alpaca](/exchanges/alpaca.md#createmarketsellorderwithcost)
 * [binance](/exchanges/binance.md#createmarketsellorderwithcost)
 * [bingx](/exchanges/bingx.md#createmarketsellorderwithcost)
+* [bybit](/exchanges/bybit.md#createmarketsellorderwithcost)
 * [deepcoin](/exchanges/deepcoin.md#createmarketsellorderwithcost)
 * [kucoin](/exchanges/kucoin.md#createmarketsellorderwithcost)
 * [mexc](/exchanges/mexc.md#createmarketsellorderwithcost)
@@ -1422,7 +1365,7 @@ helper method for creating spot orders in batch
 <a name="createSubAccount" id="createsubaccount"></a>
 
 ## createSubAccount
-creates a sub-account under the main account, privateKey must be the main account key, the exchange rejects agent-signed requests (an agent_wallet header with a main-key signature is accepted)
+creates a sub-account under the main account
 
 **Kind**: instance   
 **Returns**: <code>object</code> - a response object
@@ -1430,13 +1373,12 @@ creates a sub-account under the main account, privateKey must be the main accoun
 
 | Param | Type | Required | Description |
 | --- | --- | --- | --- |
-| name | <code>string</code> | Yes | unused argument |
+| name | <code>string</code> | Yes | the name of the sub-account |
 | params | <code>object</code> | No | extra parameters specific to the exchange API endpoint |
-| params.expiryWindow | <code>int</code> | No | time to live in milliseconds |
-| params.subAccountAddress | <code>string</code> | No | The public key (address) of the sub-account to use for creation |
-| params.subAccountPrivateKey | <code>string</code> | No | The private key of the sub-account to use for creation |
+| params.expiresAfter | <code>int</code> | No | time in ms after which the sub-account will expire |
 
 ##### Supported exchanges
+* [hyperliquid](/exchanges/hyperliquid.md#createsubaccount)
 * [pacifica](/exchanges/pacifica.md#createsubaccount)
 
 ---
@@ -2011,7 +1953,7 @@ before crypto positions were included — read `info['account']['cash']` where `
 * [bitrue](/exchanges/bitrue.md#fetchbalance)
 * [bitso](/exchanges/bitso.md#fetchbalance)
 * [bitstamp](/exchanges/bitstamp.md#fetchbalance)
-* [betteam](/exchanges/betteam.md#fetchbalance)
+* [bitteam](/exchanges/bitteam.md#fetchbalance)
 * [bittrade](/exchanges/bittrade.md#fetchbalance)
 * [bitvavo](/exchanges/bitvavo.md#fetchbalance)
 * [blockchaincom](/exchanges/blockchaincom.md#fetchbalance)
@@ -2058,7 +2000,7 @@ before crypto positions were included — read `info['account']['cash']` where `
 * [kucoin](/exchanges/kucoin.md#fetchbalance)
 * [latoken](/exchanges/latoken.md#fetchbalance)
 * [lbank](/exchanges/lbank.md#fetchbalance)
-* [ligher](/exchanges/ligher.md#fetchbalance)
+* [lighter](/exchanges/lighter.md#fetchbalance)
 * [luno](/exchanges/luno.md#fetchbalance)
 * [mercado](/exchanges/mercado.md#fetchbalance)
 * [mexc](/exchanges/mexc.md#fetchbalance)
@@ -4610,7 +4552,6 @@ query historical candlestick data containing the open, high, low, and close pric
 ##### Supported exchanges
 * [binance](/exchanges/binance.md#fetchohlcvws)
 * [bitvavo](/exchanges/bitvavo.md#fetchohlcvws)
-* [lbank](/exchanges/lbank.md#fetchohlcvws)
 
 ---
 
@@ -4646,6 +4587,7 @@ retrieves the open interest of a contract trading pair
 * [hitbtc](/exchanges/hitbtc.md#fetchopeninterest)
 * [htx](/exchanges/htx.md#fetchopeninterest)
 * [hyperliquid](/exchanges/hyperliquid.md#fetchopeninterest)
+* [modetrade](/exchanges/modetrade.md#fetchopeninterest)
 * [nado](/exchanges/nado.md#fetchopeninterest)
 * [okx](/exchanges/okx.md#fetchopeninterest)
 * [pacifica](/exchanges/pacifica.md#fetchopeninterest)
@@ -4710,6 +4652,7 @@ Retrieves the open interest for a list of symbols
 * [htx](/exchanges/htx.md#fetchopeninterests)
 * [hyperliquid](/exchanges/hyperliquid.md#fetchopeninterests)
 * [kucoin](/exchanges/kucoin.md#fetchopeninterests)
+* [modetrade](/exchanges/modetrade.md#fetchopeninterests)
 * [nado](/exchanges/nado.md#fetchopeninterests)
 * [okx](/exchanges/okx.md#fetchopeninterests)
 * [pacifica](/exchanges/pacifica.md#fetchopeninterests)
@@ -4990,6 +4933,7 @@ fetches information on an order made by the user
 * [bittrade](/exchanges/bittrade.md#fetchorder)
 * [bitvavo](/exchanges/bitvavo.md#fetchorder)
 * [blockchaincom](/exchanges/blockchaincom.md#fetchorder)
+* [blofin](/exchanges/blofin.md#fetchorder)
 * [btcbox](/exchanges/btcbox.md#fetchorder)
 * [btcmarkets](/exchanges/btcmarkets.md#fetchorder)
 * [bullish](/exchanges/bullish.md#fetchorder)
@@ -5179,7 +5123,6 @@ fetches information on open orders with bid (buy) and ask (sell) prices, volumes
 
 ##### Supported exchanges
 * [binance](/exchanges/binance.md#fetchorderbookws)
-* [lbank](/exchanges/lbank.md#fetchorderbookws)
 
 ---
 
@@ -5272,7 +5215,7 @@ fetch all the trades made from a single order
 * [whitebit](/exchanges/whitebit.md#fetchordertrades)
 * [woo](/exchanges/woo.md#fetchordertrades)
 * [woofipro](/exchanges/woofipro.md#fetchordertrades)
-* [zebpatspot](/exchanges/zebpatspot.md#fetchordertrades)
+* [zebpay](/exchanges/zebpay.md#fetchordertrades)
 
 ---
 
@@ -6121,7 +6064,6 @@ fetches a price ticker, a statistical calculation with the information calculate
 ##### Supported exchanges
 * [binance](/exchanges/binance.md#fetchtickerws)
 * [cex](/exchanges/cex.md#fetchtickerws)
-* [lbank](/exchanges/lbank.md#fetchtickerws)
 
 ---
 
@@ -6422,7 +6364,6 @@ fetch all trades made by the user
 
 ##### Supported exchanges
 * [binance](/exchanges/binance.md#fetchtradesws)
-* [lbank](/exchanges/lbank.md#fetchtradesws)
 
 ---
 
@@ -7076,6 +7017,24 @@ calculates the presumptive fee that would be charged for an order
 
 ---
 
+<a name="parseMarket" id="parsemarket"></a>
+
+## parseMarket
+parses a classic or uta instrument into a unified market
+
+**Kind**: instance   
+**Returns**: <code>object</code> - a [market structure](https://docs.ccxt.com/?id=market-structure)
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| market | <code>object</code> | the exchange instrument |
+
+##### Supported exchanges
+* [bitget](/exchanges/bitget.md#parsemarket)
+
+---
+
 <a name="preLoadLighterLibrary" id="preloadlighterlibrary"></a>
 
 ## preLoadLighterLibrary
@@ -7577,7 +7536,7 @@ transfer currency internally between wallets on the same account
 * [blofin](/exchanges/blofin.md#transfer)
 * [bullish](/exchanges/bullish.md#transfer)
 * [bybit](/exchanges/bybit.md#transfer)
-* [budfi](/exchanges/budfi.md#transfer)
+* [bydfi](/exchanges/bydfi.md#transfer)
 * [cex](/exchanges/cex.md#transfer)
 * [coinbase](/exchanges/coinbase.md#transfer)
 * [deepcoin](/exchanges/deepcoin.md#transfer)
@@ -7869,12 +7828,14 @@ unWatches historical candlestick data containing the open, high, low, and close 
 * [bitfinex](/exchanges/bitfinex.md#unwatchohlcv)
 * [bitget](/exchanges/bitget.md#unwatchohlcv)
 * [bitvavo](/exchanges/bitvavo.md#unwatchohlcv)
+* [blofin](/exchanges/blofin.md#unwatchohlcv)
 * [bybit](/exchanges/bybit.md#unwatchohlcv)
 * [bydfi](/exchanges/bydfi.md#unwatchohlcv)
 * [coinbaseinternational](/exchanges/coinbaseinternational.md#unwatchohlcv)
 * [cryptocom](/exchanges/cryptocom.md#unwatchohlcv)
 * [deepcoin](/exchanges/deepcoin.md#unwatchohlcv)
 * [dydx](/exchanges/dydx.md#unwatchohlcv)
+* [gate](/exchanges/gate.md#unwatchohlcv)
 * [htx](/exchanges/htx.md#unwatchohlcv)
 * [hyperliquid](/exchanges/hyperliquid.md#unwatchohlcv)
 * [kucoin](/exchanges/kucoin.md#unwatchohlcv)
@@ -7906,6 +7867,7 @@ unWatches historical candlestick data containing the open, high, low, and close 
 * [backpack](/exchanges/backpack.md#unwatchohlcvforsymbols)
 * [binance](/exchanges/binance.md#unwatchohlcvforsymbols)
 * [bitvavo](/exchanges/bitvavo.md#unwatchohlcvforsymbols)
+* [blofin](/exchanges/blofin.md#unwatchohlcvforsymbols)
 * [bybit](/exchanges/bybit.md#unwatchohlcvforsymbols)
 * [bydfi](/exchanges/bydfi.md#unwatchohlcvforsymbols)
 * [coinbaseinternational](/exchanges/coinbaseinternational.md#unwatchohlcvforsymbols)
@@ -8135,6 +8097,7 @@ unsubscribe from the trades channel
 * [bitfinex](/exchanges/bitfinex.md#unwatchtrades)
 * [bitget](/exchanges/bitget.md#unwatchtrades)
 * [bitvavo](/exchanges/bitvavo.md#unwatchtrades)
+* [blofin](/exchanges/blofin.md#unwatchtrades)
 * [bybit](/exchanges/bybit.md#unwatchtrades)
 * [coinbaseinternational](/exchanges/coinbaseinternational.md#unwatchtrades)
 * [cryptocom](/exchanges/cryptocom.md#unwatchtrades)
@@ -8174,6 +8137,7 @@ unsubscribe from the trades channel
 * [backpack](/exchanges/backpack.md#unwatchtradesforsymbols)
 * [binance](/exchanges/binance.md#unwatchtradesforsymbols)
 * [bitvavo](/exchanges/bitvavo.md#unwatchtradesforsymbols)
+* [blofin](/exchanges/blofin.md#unwatchtradesforsymbols)
 * [bybit](/exchanges/bybit.md#unwatchtradesforsymbols)
 * [coinbaseinternational](/exchanges/coinbaseinternational.md#unwatchtradesforsymbols)
 * [cryptocom](/exchanges/cryptocom.md#unwatchtradesforsymbols)
@@ -8263,7 +8227,6 @@ query for balance and get the amount of funds available for trading or funds loc
 * [htx](/exchanges/htx.md#watchbalance)
 * [hyperliquid](/exchanges/hyperliquid.md#watchbalance)
 * [kucoin](/exchanges/kucoin.md#watchbalance)
-* [lbank](/exchanges/lbank.md#watchbalance)
 * [lighter](/exchanges/lighter.md#watchbalance)
 * [mexc](/exchanges/mexc.md#watchbalance)
 * [modetrade](/exchanges/modetrade.md#watchbalance)
@@ -8613,7 +8576,6 @@ watches historical candlestick data containing the open, high, low, and close pr
 * [htx](/exchanges/htx.md#watchohlcv)
 * [hyperliquid](/exchanges/hyperliquid.md#watchohlcv)
 * [kucoin](/exchanges/kucoin.md#watchohlcv)
-* [lbank](/exchanges/lbank.md#watchohlcv)
 * [mexc](/exchanges/mexc.md#watchohlcv)
 * [modetrade](/exchanges/modetrade.md#watchohlcv)
 * [nado](/exchanges/nado.md#watchohlcv)
@@ -8718,7 +8680,6 @@ watches information on open orders with bid (buy) and ask (sell) prices, volumes
 * [hyperliquid](/exchanges/hyperliquid.md#watchorderbook)
 * [independentreserve](/exchanges/independentreserve.md#watchorderbook)
 * [kucoin](/exchanges/kucoin.md#watchorderbook)
-* [lbank](/exchanges/lbank.md#watchorderbook)
 * [lighter](/exchanges/lighter.md#watchorderbook)
 * [luno](/exchanges/luno.md#watchorderbook)
 * [mexc](/exchanges/mexc.md#watchorderbook)
@@ -8822,7 +8783,6 @@ watches information on multiple orders made by the user
 * [htx](/exchanges/htx.md#watchorders)
 * [hyperliquid](/exchanges/hyperliquid.md#watchorders)
 * [kucoin](/exchanges/kucoin.md#watchorders)
-* [lbank](/exchanges/lbank.md#watchorders)
 * [mexc](/exchanges/mexc.md#watchorders)
 * [modetrade](/exchanges/modetrade.md#watchorders)
 * [nado](/exchanges/nado.md#watchorders)
@@ -8976,7 +8936,6 @@ watches a price ticker, a statistical calculation with the information calculate
 * [htx](/exchanges/htx.md#watchticker)
 * [hyperliquid](/exchanges/hyperliquid.md#watchticker)
 * [kucoin](/exchanges/kucoin.md#watchticker)
-* [lbank](/exchanges/lbank.md#watchticker)
 * [lighter](/exchanges/lighter.md#watchticker)
 * [mexc](/exchanges/mexc.md#watchticker)
 * [modetrade](/exchanges/modetrade.md#watchticker)
@@ -9098,7 +9057,6 @@ watches information on multiple trades made in a market
 * [hyperliquid](/exchanges/hyperliquid.md#watchtrades)
 * [independentreserve](/exchanges/independentreserve.md#watchtrades)
 * [kucoin](/exchanges/kucoin.md#watchtrades)
-* [lbank](/exchanges/lbank.md#watchtrades)
 * [lighter](/exchanges/lighter.md#watchtrades)
 * [luno](/exchanges/luno.md#watchtrades)
 * [mexc](/exchanges/mexc.md#watchtrades)
