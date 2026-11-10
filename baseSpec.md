@@ -7327,6 +7327,7 @@ Either adds or reduces margin in an isolated position in order to set the margin
 | symbol | <code>string</code> | Yes | unified market symbol of the market to set margin in |
 | amount | <code>float</code> | Yes | the amount to set the margin to |
 | params | <code>object</code> | No | parameters specific to the exchange API endpoint |
+| params.positionSide | <code>string</code> | No | "LONG" or "SHORT", required for Coin-M |
 
 **Supported exchanges:**
 [bingx](/exchanges/bingx.md#setmargin)
@@ -7808,6 +7809,7 @@ unWatches historical candlestick data containing the open, high, low, and close 
 [nado](/exchanges/nado.md#unwatchohlcv)
 [okx](/exchanges/okx.md#unwatchohlcv)
 [pacifica](/exchanges/pacifica.md#unwatchohlcv)
+[phemex](/exchanges/phemex.md#unwatchohlcv)
 [weex](/exchanges/weex.md#unwatchohlcv)
 [woo](/exchanges/woo.md#unwatchohlcv)
 
@@ -8073,6 +8075,7 @@ unsubscribe from the trades channel
 [nado](/exchanges/nado.md#unwatchtrades)
 [okx](/exchanges/okx.md#unwatchtrades)
 [pacifica](/exchanges/pacifica.md#unwatchtrades)
+[phemex](/exchanges/phemex.md#unwatchtrades)
 [weex](/exchanges/weex.md#unwatchtrades)
 [woo](/exchanges/woo.md#unwatchtrades)
 
